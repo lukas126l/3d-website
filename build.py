@@ -147,17 +147,10 @@ class Page:
         t = self.t
         intro = t('Akcesoria drukowane w 3D do wózków, przyczepek i krzesełek. Zobacz, co pasuje do Twojego sprzętu.',
                   '3D printed accessories for strollers, bike trailers and high chairs. Find what fits your gear.')
-        featured = []
-        for i, slug in enumerate(('thule-double-organiser', 'stokke-tray')):
-            product = PRODUCTS[slug]
-            featured.append(f'''
-<a class="hero-product" href="{self.link(slug)}">
-  {self.image(slug, full=(i == 0), eager=True, secondary=True)}
-  <div class="hero-product-caption">
-    <span>{escape(product['fit'])}</span>
-    <strong>{escape(t(*product['name']))}</strong>
-  </div>
-</a>''')
+        hero_photos = (
+            self.image('thule-double-organiser', full=True, eager=True),
+            self.image('stokke-tray', eager=True),
+        )
         categories = ''.join(
             f'<a class="category" href="{self.link("catalog")}?category={category}">{self.image(slug, secondary=True)}<span>{escape(t(pl,en))}</span></a>'
             for category, (pl, en, slug) in CATEGORIES.items()
@@ -171,7 +164,7 @@ class Page:
     <div class="button-row">{self.button(t('Zobacz katalog','Browse the catalog'),'catalog')}
       {self.button(t('Własny projekt','Custom project'),'custom','secondary')}</div>
   </div>
-  <div class="hero-products" role="group" aria-label="{t('Produkty na zdjęciach','Featured products')}">{''.join(featured)}</div>
+  <div class="hero-products">{''.join(hero_photos)}</div>
 </section>
 <section class="section" aria-labelledby="categories-title">
   <div class="section-heading"><h2 id="categories-title">{t('Co chcesz dopasować?', 'What are you fitting out?')}</h2>
