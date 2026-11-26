@@ -163,12 +163,14 @@ label small { font-size: .8rem; color: var(--muted); font-weight: 400; }
 .thumbnails [aria-current=true] { border-color: var(--accent); }
 .product-detail { padding-top: 1rem; }
 .product-detail h1 { margin: .6rem 0 1rem; }
+.product-notes { margin-top: 1.3rem; }
+.product-notes h2 { margin-bottom: .4rem; font-size: 1.05rem; letter-spacing: normal; }
+.product-notes p { max-width: 55ch; }
 .product-detail dl { border-block: 1px solid var(--border); margin: 1.5rem 0; padding: .8rem 0; }
 .product-detail dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .25rem; }
 .product-detail dt { color: var(--muted); }
 .product-detail dd { margin: 0; text-align: end; }
 .detail-note { font-size: .875rem; }
-.product-detail .detail-note { margin-top: .9rem; }
 .form-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(1.2rem, 4vw, 3.5rem); align-items: start; }
 .info-panel, .request-form { background: var(--surface); padding: clamp(1.25rem, 3vw, 2.3rem); border-radius: var(--radius); }
 .info-panel h2 { font-size: clamp(1.45rem, 3vw, 2.2rem); margin-bottom: .85rem; }

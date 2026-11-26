@@ -27,9 +27,12 @@ PAGES = {
 }
 PRODUCTS = {}
 for line in (CONTENT / 'products.txt').read_text(encoding='utf-8').splitlines():
-    folder, category, brand, pl, en, fit, desc_pl, desc_en, _ = line.split('|')
+    folder, category, brand, pl, en, fit, desc_pl, desc_en, notes_pl, notes_en, _ = line.split('|')
     slug = folder.replace('_', '-').replace(' ', '-')
-    PRODUCTS[slug] = dict(name=(pl, en), description=(desc_pl, desc_en), category=category, brand=brand, fit=fit)
+    PRODUCTS[slug] = dict(
+        name=(pl, en), description=(desc_pl, desc_en), fit_notes=(notes_pl, notes_en),
+        category=category, brand=brand, fit=fit,
+    )
     PAGES[slug] = (f'katalog/{slug}/index.html', f'en/catalog/{slug}/index.html')
 
 SITE_URL = os.environ.get('FORME_SITE_URL', '').rstrip('/')
@@ -288,11 +291,13 @@ class Page:
   </section>
   <section class="product-detail">
     <p class="eyebrow">{escape(p['fit'])}</p><h1>{escape(name)}</h1><p class="lead">{escape(desc)}</p>
+    <div class="product-notes">
+      <h2>{t('Dopasowanie i szczegóły','Fit and details')}</h2>
+      <p>{escape(t(*p['fit_notes']))}</p>
+    </div>
     <dl><div><dt>{t('Marka sprzętu','Equipment brand')}</dt><dd>{escape(p['brand'])}</dd></div>
     <div><dt>{t('Kategoria','Category')}</dt><dd>{category}</dd></div></dl>
     <div class="button-row">{self.add(slug)}{self.button(t('Przejdź do zapytania','Go to enquiry'),'enquiry','secondary')}</div>
-    <p class="detail-note">{t('Jeśli masz wątpliwość co do dopasowania, wpisz model i generację sprzętu w wiadomości.',
-                               'If you are unsure about fit, include the model and generation in your message.')}</p>
   </section>
 </div>
 <section class="section"><div class="section-heading"><h2>{t('Z tej samej kategorii','From the same category')}</h2></div>
