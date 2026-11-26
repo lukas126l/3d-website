@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101821">
+<meta name="description" content="Have a question about a product, fit or shipping? Get in touch.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact | FORME">
+<meta property="og:description" content="Have a question about a product, fit or shipping? Get in touch.">
+
+<title>Contact | FORME</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">FORME<span>.</span><small>Object studio</small></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="../catalog/index.html">Catalog</a><a href="../custom-project/index.html">Custom project</a><a href="index.html">Contact</a></nav>
+    <div class="header-actions">
+      <a class="language" href="../../kontakt/index.html" hreflang="pl" lang="pl" aria-label="Zobacz po polsku">PL</a>
+      <a class="enquiry-link" href="../enquiry/index.html">Enquiry <span data-count>0</span></a>
+    </div>
+  </div>
+</header>
+<main id="main" class="container">
+<div class="page-heading"><h1>Contact</h1><p class="lead">Have a question about a product, fit or shipping? Get in touch.</p></div>
+<div class="form-layout"><aside class="info-panel">
+  <h2>What can I help with?</h2>
+  <p>For questions about several accessories, add them to one enquiry. You can include the equipment model and generation in your message.</p>
+  <a class="button secondary" href="../catalog/index.html">Open the catalog</a>
+</aside><form class="request-form" data-form action="../../api/send.php" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="kind" value="contact"><input type="hidden" name="lang" value="en">
+  <input type="hidden" name="products" value="[]">
+  <label hidden>Leave blank<input type="text" name="website" autocomplete="off" tabindex="-1"></label>
+  <div class="field-row">
+    <label>Name (optional)<input name="name" autocomplete="name" maxlength="100"></label>
+    <label>Your email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+  </div>
+  <label>Message<textarea name="message" rows="5" maxlength="4000" required placeholder=""></textarea></label>
+  
+  <p class="detail-note"><a href="index.html#privacy">How I use form data</a></p>
+  <button class="button primary" type="submit">Send message</button>
+  <p role="status" class="form-status" data-status></p>
+</form></div>
+<section class="section privacy" id="privacy"><h2>Form data</h2>
+<p>I use your email address and the information you send to respond to your enquiry. You do not need to provide your surname or delivery address at this stage. Please use the contact form for questions about your data.</p></section></main>
+<footer class="site-footer"><div class="container footer-inner">
+  <a class="brand" href="../index.html">FORME<span>.</span><small>Object studio</small></a>
+  <nav aria-label="Footer"><a href="../catalog/index.html">Catalog</a><a href="../custom-project/index.html">Custom project</a><a href="index.html">Contact</a><a href="index.html#privacy">Contact and privacy</a></nav>
+</div></footer>
+<p class="sr-only" data-live aria-live="polite"></p>
+</body>
+</html>

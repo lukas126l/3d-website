@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101821">
+<meta name="description" content="Opisz przedmiot albo problem, który chcesz rozwiązać. Do pierwszej wiadomości wystarczy sam opis.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Własny projekt | FORME">
+<meta property="og:description" content="Opisz przedmiot albo problem, który chcesz rozwiązać. Do pierwszej wiadomości wystarczy sam opis.">
+
+<title>Własny projekt | FORME</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html">FORME<span>.</span><small>Studio obiektów</small></a>
+    <nav class="main-nav" aria-label="Nawigacja główna"><a href="../katalog/index.html">Katalog</a><a href="index.html">Własny projekt</a><a href="../kontakt/index.html">Kontakt</a></nav>
+    <div class="header-actions">
+      <a class="language" href="../en/custom-project/index.html" hreflang="en" lang="en" aria-label="View in English">EN</a>
+      <a class="enquiry-link" href="../zapytanie/index.html">Zapytanie <span data-count>0</span></a>
+    </div>
+  </div>
+</header>
+<main id="main" class="container">
+<div class="page-heading"><p class="eyebrow">Projekt indywidualny</p><h1>Własny projekt</h1><p class="lead">Opisz przedmiot albo problem, który chcesz rozwiązać. Do pierwszej wiadomości wystarczy sam opis.</p></div>
+<div class="form-layout"><aside class="info-panel">
+  <h2>Od opisu do projektu</h2>
+  <ol class="process"><li>Napisz, czego potrzebujesz.</li>
+  <li>Dopytam o szczegóły i sprawdzę, czy da się to wykonać.</li>
+  <li>Jeśli projekt jest możliwy, ustalimy zakres i kolejne kroki.</li></ol>
+  <div class="form-image"><img src="../assets/photos/thule-double-organiser-1.jpg" alt="Podwójny organizer · Thule Urban Glide" decoding="async" loading="lazy"></div>
+</aside><form class="request-form" data-form action="../api/send.php" method="post" enctype="multipart/form-data">
+  <input type="hidden" name="kind" value="custom"><input type="hidden" name="lang" value="pl">
+  <input type="hidden" name="products" value="[]">
+  <label hidden>Zostaw puste<input type="text" name="website" autocomplete="off" tabindex="-1"></label>
+  <div class="field-row">
+    <label>Imię (opcjonalnie)<input name="name" autocomplete="name" maxlength="100"></label>
+    <label>Twój e-mail<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+  </div>
+  <label>Opisz swój pomysł<textarea name="message" rows="5" maxlength="4000" required placeholder="Co ma robić? Gdzie będzie używane? Możesz podać wymiary lub model sprzętu."></textarea></label>
+  <label>Zdjęcie, szkic lub plik 3D (opcjonalnie)
+              <input name="attachment" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.stl,.3mf,.step,.stp">
+              <small>JPG, PNG, WebP, PDF, STL, 3MF, STEP · do 8 MB</small></label>
+  <p class="detail-note"><a href="../kontakt/index.html#privacy">Jak wykorzystuję dane z formularza</a></p>
+  <button class="button primary" type="submit">Wyślij wiadomość</button>
+  <p role="status" class="form-status" data-status></p>
+</form></div></main>
+<footer class="site-footer"><div class="container footer-inner">
+  <a class="brand" href="../index.html">FORME<span>.</span><small>Studio obiektów</small></a>
+  <nav aria-label="Stopka"><a href="../katalog/index.html">Katalog</a><a href="index.html">Własny projekt</a><a href="../kontakt/index.html">Kontakt</a><a href="../kontakt/index.html#privacy">Zasady kontaktu</a></nav>
+</div></footer>
+<p class="sr-only" data-live aria-live="polite"></p>
+</body>
+</html>
