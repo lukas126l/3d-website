@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101821">
-<meta name="description" content="Użyteczne akcesoria do wózków, przyczepek i krzesełek. Drukowane w 3D z myślą o konkretnym zastosowaniu.">
+<meta name="description" content="Akcesoria drukowane w 3D do wózków, przyczepek i krzesełek. Zobacz, co pasuje do Twojego sprzętu.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Akcesoria do wózków, przyczepek i krzesełek | FORME">
-<meta property="og:description" content="Użyteczne akcesoria do wózków, przyczepek i krzesełek. Drukowane w 3D z myślą o konkretnym zastosowaniu.">
+<meta property="og:description" content="Akcesoria drukowane w 3D do wózków, przyczepek i krzesełek. Zobacz, co pasuje do Twojego sprzętu.">
 
 <title>Akcesoria do wózków, przyczepek i krzesełek | FORME</title>
+<script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/site.js" defer></script>
 </head>
@@ -18,29 +19,42 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html">FORME<span>.</span><small>Studio obiektów</small></a>
-    <nav class="main-nav" aria-label="Nawigacja główna"><a href="katalog/index.html">Katalog</a><a href="wlasny-projekt/index.html">Własny projekt</a><a href="kontakt/index.html">Kontakt</a></nav>
-    <div class="header-actions">
-      <a class="language" href="en/index.html" hreflang="en" lang="en" aria-label="View in English">EN</a>
-      <a class="enquiry-link" href="zapytanie/index.html">Zapytanie <span data-count>0</span></a>
+    <div class="header-right">
+      <nav class="main-nav" id="main-nav" aria-label="Nawigacja główna"><a href="katalog/index.html">Katalog</a><a href="wlasny-projekt/index.html">Własny projekt</a><a href="kontakt/index.html">Kontakt</a></nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Jasny motyw" aria-pressed="false" hidden>
+          <span data-theme-icon aria-hidden="true">☼</span>
+        </button>
+        <a class="language" href="en/index.html" hreflang="en" lang="en" aria-label="View in English">EN</a>
+        <a class="enquiry-link" href="zapytanie/index.html">Zapytanie <span data-count>0</span></a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button>
+      </div>
     </div>
   </div>
 </header>
 <main id="main" class="container">
 <section class="hero">
-  <p class="eyebrow">Akcesoria drukowane w 3D</p>
-  <h1>Codzienność, dopasowana<br>do Ciebie.</h1>
-  <p class="lead">Użyteczne akcesoria do wózków, przyczepek i krzesełek. Drukowane w 3D z myślą o konkretnym zastosowaniu.</p>
-  <div class="button-row"><a class="button primary" href="katalog/index.html">Przeglądaj katalog</a>
-    <a class="button secondary" href="wlasny-projekt/index.html">Mam własny pomysł</a></div>
-</section>
-<section class="feature" aria-labelledby="feature-title">
-  <a class="feature-image" href="katalog/thule-bike/index.html" aria-label="Uchwyt rowerka do przyczepki Thule"><img src="assets/photos/thule-bike-1.jpg" alt="Uchwyt rowerka do przyczepki · Thule Chariot" decoding="async" fetchpriority="high"></a>
-  <div class="feature-copy">
-    <p class="eyebrow">Thule Chariot</p>
-    <h2 id="feature-title">Zabierz rowerek<br>na wspólną trasę.</h2>
-    <p>Uchwyt pozwala zabrać dziecięcy rowerek razem z przyczepką. Dobierz wariant do swojego zestawu.</p>
-    <a class="button primary" href="katalog/thule-bike/index.html">Zobacz uchwyt</a>
+  <div class="hero-intro">
+    <h1>Codzienność dopasowana do Ciebie.</h1>
+    <p class="lead">Akcesoria drukowane w 3D do wózków, przyczepek i krzesełek. Zobacz, co pasuje do Twojego sprzętu.</p>
+    <div class="button-row"><a class="button primary" href="katalog/index.html">Zobacz katalog</a>
+      <a class="button secondary" href="wlasny-projekt/index.html">Własny projekt</a></div>
   </div>
+  <div class="hero-products" role="group" aria-label="Produkty na zdjęciach">
+<a class="hero-product" href="katalog/thule-double-organiser/index.html">
+  <img src="assets/photos/thule-double-organiser-1.jpg" alt="" decoding="async" fetchpriority="high">
+  <div class="hero-product-caption">
+    <span>Thule Urban Glide</span>
+    <strong>Podwójny organizer</strong>
+  </div>
+</a>
+<a class="hero-product" href="katalog/stokke-tray/index.html">
+  <img src="assets/photos/stokke-tray-thumb.jpg" alt="" decoding="async" fetchpriority="high">
+  <div class="hero-product-caption">
+    <span>Stokke Tripp Trapp</span>
+    <strong>Uchwyt do tacki</strong>
+  </div>
+</a></div>
 </section>
 <section class="section" aria-labelledby="categories-title">
   <div class="section-heading"><h2 id="categories-title">Co chcesz dopasować?</h2>
@@ -49,12 +63,12 @@
 </section>
 <section class="section" aria-labelledby="selected-title">
   <div class="section-heading"><h2 id="selected-title">Wybrane produkty</h2></div>
-  <div class="products"><article class="product-card" data-item data-category="strollers" data-brand="Thule">
-  <a class="product-photo" href="katalog/thule-double-organiser/index.html" aria-label="Podwójny organizer: Thule Urban Glide"><img src="assets/photos/thule-double-organiser-thumb.jpg" alt="" decoding="async" loading="lazy"></a>
-  <div class="product-info"><p class="model">Thule Urban Glide</p>
-    <h3><a href="katalog/thule-double-organiser/index.html">Podwójny organizer</a></h3>
-    <button class="button secondary add" type="button" data-add="thule-double-organiser"
-            data-name="Podwójny organizer" data-fit="Thule Urban Glide"
+  <div class="products"><article class="product-card" data-item data-category="trailers" data-brand="Thule">
+  <a class="product-photo" href="katalog/thule-bike/index.html" aria-label="Uchwyt rowerka do przyczepki: Thule Chariot"><img src="assets/photos/thule-bike-thumb.jpg" alt="" decoding="async" loading="lazy"></a>
+  <div class="product-info"><p class="model">Thule Chariot</p>
+    <h3><a href="katalog/thule-bike/index.html">Uchwyt rowerka do przyczepki</a></h3>
+    <button class="button secondary add" type="button" data-add="thule-bike"
+            data-name="Uchwyt rowerka do przyczepki" data-fit="Thule Chariot"
             aria-pressed="false">+ Dodaj do zapytania</button>
   </div>
 </article><article class="product-card" data-item data-category="trailers" data-brand="Qeridoo">
@@ -65,12 +79,12 @@
             data-name="Błotnik do przyczepki" data-fit="Qeridoo"
             aria-pressed="false">+ Dodaj do zapytania</button>
   </div>
-</article><article class="product-card" data-item data-category="chairs" data-brand="Stokke">
-  <a class="product-photo" href="katalog/stokke-tray/index.html" aria-label="Uchwyt do tacki: Stokke Tripp Trapp"><img src="assets/photos/stokke-tray-thumb.jpg" alt="" decoding="async" loading="lazy"></a>
-  <div class="product-info"><p class="model">Stokke Tripp Trapp</p>
-    <h3><a href="katalog/stokke-tray/index.html">Uchwyt do tacki</a></h3>
-    <button class="button secondary add" type="button" data-add="stokke-tray"
-            data-name="Uchwyt do tacki" data-fit="Stokke Tripp Trapp"
+</article><article class="product-card" data-item data-category="chairs" data-brand="Hauck">
+  <a class="product-photo" href="katalog/hauck-trofast/index.html" aria-label="Mocowania do pojemnika TROFAST: Hauck Alpha"><img src="assets/photos/hauck-trofast-thumb.jpg" alt="" decoding="async" loading="lazy"></a>
+  <div class="product-info"><p class="model">Hauck Alpha</p>
+    <h3><a href="katalog/hauck-trofast/index.html">Mocowania do pojemnika TROFAST</a></h3>
+    <button class="button secondary add" type="button" data-add="hauck-trofast"
+            data-name="Mocowania do pojemnika TROFAST" data-fit="Hauck Alpha"
             aria-pressed="false">+ Dodaj do zapytania</button>
   </div>
 </article></div>

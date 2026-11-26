@@ -94,6 +94,7 @@ class Page:
 <meta property="og:description" content="{desc}">
 {meta}
 <title>{escape(short_title)}</title>
+<script src="{self.asset('theme.js')}"></script>
 <link rel="stylesheet" href="{self.asset('style.css')}">
 <script src="{self.asset('site.js')}" defer></script>
 </head>
@@ -102,10 +103,16 @@ class Page:
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{self.link('home')}">FORME<span>.</span><small>{t('Studio obiektów', 'Object studio')}</small></a>
-    <nav class="main-nav" aria-label="{t('Nawigacja główna', 'Main navigation')}">{nav}</nav>
-    <div class="header-actions">
-      <a class="language" href="{switch}" hreflang="{t('en','pl')}" lang="{t('en','pl')}" aria-label="{t('View in English','Zobacz po polsku')}">{t('EN', 'PL')}</a>
-      <a class="enquiry-link" href="{self.link('enquiry')}">{t('Zapytanie', 'Enquiry')} <span data-count>0</span></a>
+    <div class="header-right">
+      <nav class="main-nav" id="main-nav" aria-label="{t('Nawigacja główna', 'Main navigation')}">{nav}</nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="{t('Jasny motyw','Light theme')}" aria-pressed="false" hidden>
+          <span data-theme-icon aria-hidden="true">☼</span>
+        </button>
+        <a class="language" href="{switch}" hreflang="{t('en','pl')}" lang="{t('en','pl')}" aria-label="{t('View in English','Zobacz po polsku')}">{t('EN', 'PL')}</a>
+        <a class="enquiry-link" href="{self.link('enquiry')}">{t('Zapytanie', 'Enquiry')} <span data-count>0</span></a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" hidden>{t('Menu','Menu')}</button>
+      </div>
     </div>
   </div>
 </header>
@@ -138,30 +145,33 @@ class Page:
 
     def home(self):
         t = self.t
-        intro = t('Użyteczne akcesoria do wózków, przyczepek i krzesełek. Drukowane w 3D z myślą o konkretnym zastosowaniu.',
-                  'Practical accessories for strollers, trailers and high chairs. 3D printed for a specific purpose.')
+        intro = t('Akcesoria drukowane w 3D do wózków, przyczepek i krzesełek. Zobacz, co pasuje do Twojego sprzętu.',
+                  '3D printed accessories for strollers, bike trailers and high chairs. Find what fits your gear.')
+        featured = []
+        for i, slug in enumerate(('thule-double-organiser', 'stokke-tray')):
+            product = PRODUCTS[slug]
+            featured.append(f'''
+<a class="hero-product" href="{self.link(slug)}">
+  {self.image(slug, full=(i == 0), eager=True, secondary=True)}
+  <div class="hero-product-caption">
+    <span>{escape(product['fit'])}</span>
+    <strong>{escape(t(*product['name']))}</strong>
+  </div>
+</a>''')
         categories = ''.join(
             f'<a class="category" href="{self.link("catalog")}?category={category}">{self.image(slug, secondary=True)}<span>{escape(t(pl,en))}</span></a>'
             for category, (pl, en, slug) in CATEGORIES.items()
         )
-        selected = ''.join(self.card(slug) for slug in ('thule-double-organiser', 'qeridoo-mudguard', 'stokke-tray'))
+        selected = ''.join(self.card(slug) for slug in ('thule-bike', 'qeridoo-mudguard', 'hauck-trofast'))
         content = f'''
 <section class="hero">
-  <p class="eyebrow">{t('Akcesoria drukowane w 3D', '3D printed accessories')}</p>
-  <h1>{t('Codzienność, dopasowana<br>do Ciebie.', 'Everyday life, designed<br>around you.')}</h1>
-  <p class="lead">{intro}</p>
-  <div class="button-row">{self.button(t('Przeglądaj katalog','Browse the catalog'),'catalog')}
-    {self.button(t('Mam własny pomysł','I have an idea'),'custom','secondary')}</div>
-</section>
-<section class="feature" aria-labelledby="feature-title">
-  <a class="feature-image" href="{self.link('thule-bike')}" aria-label="{t('Uchwyt rowerka do przyczepki Thule', 'Thule trailer bike carrier mount')}">{self.image('thule-bike', full=True, eager=True)}</a>
-  <div class="feature-copy">
-    <p class="eyebrow">Thule Chariot</p>
-    <h2 id="feature-title">{t('Zabierz rowerek<br>na wspólną trasę.', 'Take their bike<br>along for the ride.')}</h2>
-    <p>{t('Uchwyt pozwala zabrać dziecięcy rowerek razem z przyczepką. Dobierz wariant do swojego zestawu.',
-          'A holder for taking a child’s bike with the trailer. Find a version that fits your setup.')}</p>
-    {self.button(t('Zobacz uchwyt','View the mount'),'thule-bike')}
+  <div class="hero-intro">
+    <h1>{t('Codzienność dopasowana do Ciebie.', 'Everyday life, designed around you.')}</h1>
+    <p class="lead">{intro}</p>
+    <div class="button-row">{self.button(t('Zobacz katalog','Browse the catalog'),'catalog')}
+      {self.button(t('Własny projekt','Custom project'),'custom','secondary')}</div>
   </div>
+  <div class="hero-products" role="group" aria-label="{t('Produkty na zdjęciach','Featured products')}">{''.join(featured)}</div>
 </section>
 <section class="section" aria-labelledby="categories-title">
   <div class="section-heading"><h2 id="categories-title">{t('Co chcesz dopasować?', 'What are you fitting out?')}</h2>
@@ -181,7 +191,8 @@ class Page:
 </section>
 {self.reviews()}
 '''
-        return self.shell(t('Akcesoria do wózków, przyczepek i krzesełek','Accessories for strollers, trailers and high chairs'), intro, content)
+        return self.shell(t('Akcesoria do wózków, przyczepek i krzesełek','Accessories for strollers, trailers and high chairs'),
+                          intro, content, 'thule-double-organiser')
 
     def reviews(self):
         if not REVIEWS:

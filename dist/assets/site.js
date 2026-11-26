@@ -20,6 +20,35 @@ const buttons = document.querySelectorAll('[data-add]');
 const list = document.querySelector('[data-selection]');
 const listProducts = list ? JSON.parse(list.dataset.products) : {};
 const form = document.querySelector('[data-form]');
+const menuToggle = document.querySelector('.menu-toggle');
+const navigation = document.getElementById('main-nav');
+
+if (menuToggle && navigation) {
+  const headerRight = menuToggle.closest('.header-right');
+  const mobile = window.matchMedia('(max-width: 720px)');
+
+  function setMenu(open) {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    headerRight.classList.toggle('menu-open', open);
+  }
+
+  menuToggle.hidden = false;
+  headerRight.classList.add('has-mobile-menu');
+  menuToggle.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') === 'false';
+    setMenu(open);
+    if (open) navigation.querySelector('a')?.focus();
+  });
+  document.addEventListener('click', event => {
+    if (!headerRight.contains(event.target)) setMenu(false);
+  });
+  headerRight.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !headerRight.classList.contains('menu-open')) return;
+    setMenu(false);
+    menuToggle.focus();
+  });
+  mobile.addEventListener('change', () => setMenu(false));
+}
 
 function loadSelection(value) {
   const items = JSON.parse(value || '[]');
