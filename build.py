@@ -1,4 +1,5 @@
 """Build the Polish and English static pages. Requires Python 3.9 or newer."""
+from datetime import date
 from html import escape
 import json
 import os
@@ -175,6 +176,7 @@ class Page:
   <div class="section-heading"><h2 id="selected-title">{t('Wybrane produkty','Selected products')}</h2></div>
   <div class="products">{selected}</div>
 </section>
+{self.reviews()}
 <section class="custom-panel">
   <div><p class="eyebrow">{t('Projekt indywidualny','Custom project')}</p>
   <h2>{t('Opowiedz, czego potrzebujesz.', 'Tell me what you need.')}</h2>
@@ -182,7 +184,6 @@ class Page:
         'Start with a description. A photo, sketch or 3D file is optional.')}</p></div>
   {self.button(t('Opisz pomysł','Describe your idea'),'custom')}
 </section>
-{self.reviews()}
 '''
         return self.shell(t('Akcesoria do wózków, przyczepek i krzesełek','Accessories for strollers, trailers and high chairs'),
                           intro, content, 'thule-double-organiser')
@@ -190,14 +191,60 @@ class Page:
     def reviews(self):
         if not REVIEWS:
             return ''
-        items = []
+
+        t = self.t
+
+        def date_label(iso):
+            labels = date.fromisoformat(iso)
+            return labels.strftime(t('%d.%m.%Y', '%d %b %Y'))
+
+        platforms = []
         for review in REVIEWS:
-            quote = escape(review.get(f'quote_{self.lang}', ''))
-            items.append(f'''<article><p class="eyebrow">{escape(review["source"])}</p>
-              <h3>{escape(str(review["score"]))}</h3>
-              <p>{escape(str(review["count"]))} {self.t('ocen','ratings')} · {escape(review["date"])}</p>
-              {f'<blockquote>{quote}</blockquote>' if quote else ''}</article>''')
-        return f'<section class="section"><h2>{self.t("Opinie Klientów","Customer reviews")}</h2><div class="reviews">{"".join(items)}</div></section>'
+            source = escape(review['source'])
+            count = review['count']
+            # Polish counts use a different ending for 1 and for 2 to 4.
+            plural = 'oceny' if count % 10 in (2, 3, 4) and count % 100 not in (12, 13, 14) else 'ocen'
+            count_label = t('ocena' if count == 1 else plural, 'rating' if count == 1 else 'ratings')
+            score = escape(str(review['score']).replace('.', ',') if self.lang == 'pl' else str(review['score']))
+            snapshot = escape(review['date'])
+            five_star = review.get('five_star_count')
+            breakdown = (t(f'{five_star} na 5/5', f'{five_star} at 5/5')
+                         if five_star is not None else '')
+            metrics = ''.join(
+                f'<div><dt>{escape(metric[self.lang])}</dt><dd>{metric["count"]}</dd></div>'
+                for metric in review.get('highlights', [])
+            )
+            highlights = f'<dl class="review-highlights">{metrics}</dl>' if metrics else ''
+            examples = ''.join(
+                f'''<li>
+  <strong>{escape(example[self.lang])}</strong>
+  <p><span class="review-star" aria-hidden="true">★</span> {escape(example["score"])} <span aria-hidden="true">·</span>
+  <time datetime="{escape(example["date"])}">{date_label(example["date"])}</time></p>
+</li>'''
+                for example in review.get('examples', [])
+            )
+            sample_section = (f'''<div class="review-examples">
+  <h4>{t('Wybrane oceny akcesoriów 3D', 'Selected ratings for 3D printed accessories')}</h4>
+  <ul>{examples}</ul>
+</div>''' if examples else '')
+            platforms.append(f'''<article class="review-panel">
+  <div class="review-summary">
+    <div>
+      <h3>{t('Profil sprzedającego', 'Seller profile')} · {source}</h3>
+      <p class="review-score"><span class="review-star" aria-hidden="true">★</span> {score}</p>
+      <p>{count} {count_label}{f'<span aria-hidden="true"> · </span>{breakdown}' if breakdown else ''}</p>
+    </div>
+    {highlights}
+  </div>
+  {sample_section}
+  <p class="review-date">{t('Oceny profilu obejmują wszystkie kategorie sprzedaży. Stan na',
+                             'Profile ratings include all sales categories. As of')}
+    <time datetime="{snapshot}">{date_label(review['date'])}</time>.</p>
+</article>''')
+        return f'''<section class="section" id="opinie" aria-labelledby="reviews-title">
+  <div class="section-heading"><h2 id="reviews-title">{t('Oceny Klientów', 'Customer ratings')}</h2></div>
+  <div class="reviews">{''.join(platforms)}</div>
+</section>'''
 
     def catalog(self):
         t = self.t

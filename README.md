@@ -14,5 +14,5 @@ Katalog akcesoriów 3D w wersjach polskiej i angielskiej. Zawiera 25 kart produk
 
 - `content/products.txt` zawiera opisy w dwóch językach, marki, kategorie i modele. Pierwsze pole jest identyfikatorem folderu użytym do utworzenia adresu produktu.
 - `content/photos.json` zawiera kolejność zdjęć w galeriach. Pliki znajdują się w `dist/assets/photos/`. Pierwsze zdjęcie jest okładką karty produktu. Zaktualizuj też miniaturę `<slug>-thumb.jpg`, jeśli zmieniasz okładkę.
-- W `content/reviews.json` możesz dodać zebrane oceny. Każdy wpis ma pola `source` (np. Vinted), `score` (wartość z oryginalną skalą), `count` (liczba ocen), `date` (data odczytu), opcjonalnie `quote_pl` i `quote_en`. Pusta lista ukrywa sekcję.
+- W `content/reviews.json` możesz dodać dane z kolejnej platformy. Każdy wpis ma pola `source`, `score` (z oryginalną skalą), `count` (liczba ocen) i `date` (data odczytu w formacie RRRR-MM-DD). Opcjonalne są liczba ocen 5/5 (`five_star_count`), najczęstsze wyróżnienia (`highlights`) i wybrane oceny produktów (`examples`). Pusta lista ukrywa sekcję.
 - Po edycji danych uruchom `python3 build.py` z katalogu projektu. Generator wymaga Pythona 3.9 lub nowszego i nie instaluje zależności. Do samego hostowania gotowych plików Python nie jest potrzebny.

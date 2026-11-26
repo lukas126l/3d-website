@@ -1,1 +1,34 @@
-[]
+[
+  {
+    "source": "OLX",
+    "score": "4.9 / 5",
+    "count": 32,
+    "date": "2026-11-27",
+    "five_star_count": 31,
+    "highlights": [
+      {"pl": "Zgodność z opisem", "en": "Item as described", "count": 22},
+      {"pl": "Bezpieczne opakowanie", "en": "Secure packaging", "count": 18},
+      {"pl": "Szybka wysyłka", "en": "Fast dispatch", "count": 16}
+    ],
+    "examples": [
+      {
+        "pl": "Podwyższenie oparcia do Thule Urban Glide",
+        "en": "Thule Urban Glide backrest riser",
+        "score": "5 / 5",
+        "date": "2026-09-25"
+      },
+      {
+        "pl": "Osłona boczna z uchwytem na koło do Qeridoo",
+        "en": "Qeridoo side guard with wheel holder",
+        "score": "5 / 5",
+        "date": "2026-09-02"
+      },
+      {
+        "pl": "Podwójny organizer do Thule z haczykami",
+        "en": "Thule double organiser with hooks",
+        "score": "5 / 5",
+        "date": "2026-07-02"
+      }
+    ]
+  }
+]
