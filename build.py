@@ -98,6 +98,7 @@ class Page:
 <meta property="og:description" content="{desc}">
 {meta}
 <title>{escape(short_title)}</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="{self.asset('favicon.svg')}">
 <script src="{self.asset('theme.js')}"></script>
 <link rel="stylesheet" href="{self.asset('style.css')}">
 <script src="{self.asset('site.js')}" defer></script>
